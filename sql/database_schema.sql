@@ -37,6 +37,9 @@ CREATE TABLE IF NOT EXISTS public.documents (
   issue_date DATE,
   expiry_date DATE,
   notes TEXT,
+  file_path TEXT,
+  file_name TEXT,
+  file_type TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

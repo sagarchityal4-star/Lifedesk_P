@@ -18,9 +18,12 @@ ALTER TABLE public.expenses
   ADD COLUMN IF NOT EXISTS type TEXT DEFAULT 'Expense',
   ADD COLUMN IF NOT EXISTS payment_mode TEXT DEFAULT 'UPI';
 
--- Documents: Add missing notes column
+-- Documents: Add missing notes and attachment columns
 ALTER TABLE public.documents 
-  ADD COLUMN IF NOT EXISTS notes TEXT;
+  ADD COLUMN IF NOT EXISTS notes TEXT,
+  ADD COLUMN IF NOT EXISTS file_path TEXT,
+  ADD COLUMN IF NOT EXISTS file_name TEXT,
+  ADD COLUMN IF NOT EXISTS file_type TEXT;
 
 -- Bills: Add missing category and notes columns
 ALTER TABLE public.bills 
@@ -147,3 +150,26 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
+
+-- --------------------------------------------------------------------
+-- 7. SUPABASE STORAGE BUCKET & POLICIES FOR DOCUMENT ATTACHMENTS
+-- --------------------------------------------------------------------
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('documents', 'documents', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
+
+-- Storage policies: authenticated users can manage their own files
+DROP POLICY IF EXISTS "Authenticated users can upload documents" ON storage.objects;
+CREATE POLICY "Authenticated users can upload documents"
+  ON storage.objects FOR INSERT TO authenticated
+  WITH CHECK (bucket_id = 'documents');
+
+DROP POLICY IF EXISTS "Public can view documents" ON storage.objects;
+CREATE POLICY "Public can view documents"
+  ON storage.objects FOR SELECT TO public
+  USING (bucket_id = 'documents');
+
+DROP POLICY IF EXISTS "Authenticated users can delete documents" ON storage.objects;
+CREATE POLICY "Authenticated users can delete documents"
+  ON storage.objects FOR DELETE TO authenticated
+  USING (bucket_id = 'documents');
