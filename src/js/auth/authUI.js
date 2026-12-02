@@ -4,6 +4,7 @@
  */
 import { signUp, signIn, signOut } from './authService.js';
 import { showToast, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
+import { setInteractiveHeadingText } from '../utils/textRepel.js';
 
 export function setupAuthUI() {
   const loginForm = document.getElementById('login-form');
@@ -12,12 +13,49 @@ export function setupAuthUI() {
   const tabRegister = document.getElementById('tab-register');
   const loginBox = document.getElementById('login-box');
   const registerBox = document.getElementById('register-box');
+  const authTabsContainer = document.getElementById('auth-tabs-container');
+  const authHeading = document.getElementById('auth-card-heading');
+  const authSubtitle = document.getElementById('auth-card-subtitle');
+
+  // Dismissible Supabase Config Warning Banner
+  const dismissConfigBtn = document.getElementById('btn-dismiss-config-banner');
+  const configBanner = document.getElementById('config-warning-banner');
+  if (dismissConfigBtn && configBanner) {
+    dismissConfigBtn.addEventListener('click', () => {
+      configBanner.classList.add('hidden');
+    });
+  }
+
+  // Show/Hide Password Eye Toggles
+  document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const input = targetId ? document.getElementById(targetId) : null;
+      if (!input) return;
+
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+
+      const eyeIcon = btn.querySelector('.icon-eye');
+      const eyeOffIcon = btn.querySelector('.icon-eye-off');
+      if (eyeIcon && eyeOffIcon) {
+        eyeIcon.classList.toggle('hidden', isHidden);
+        eyeOffIcon.classList.toggle('hidden', !isHidden);
+      }
+    });
+  });
 
   // Tab switching
   if (tabLogin && tabRegister) {
     tabLogin.addEventListener('click', () => {
       tabLogin.classList.add('active');
       tabRegister.classList.remove('active');
+      tabLogin.setAttribute('aria-selected', 'true');
+      tabRegister.setAttribute('aria-selected', 'false');
+      if (authTabsContainer) authTabsContainer.classList.remove('register-active');
+      if (authHeading) setInteractiveHeadingText(authHeading, 'Welcome back');
+      if (authSubtitle) authSubtitle.textContent = 'Sign in to access your personal workspace.';
       loginBox.classList.remove('hidden');
       registerBox.classList.add('hidden');
       clearFormError(loginForm);
@@ -27,6 +65,11 @@ export function setupAuthUI() {
     tabRegister.addEventListener('click', () => {
       tabRegister.classList.add('active');
       tabLogin.classList.remove('active');
+      tabRegister.setAttribute('aria-selected', 'true');
+      tabLogin.setAttribute('aria-selected', 'false');
+      if (authTabsContainer) authTabsContainer.classList.add('register-active');
+      if (authHeading) setInteractiveHeadingText(authHeading, 'Create your workspace');
+      if (authSubtitle) authSubtitle.textContent = 'Start organizing your finances, assets, and tasks.';
       registerBox.classList.remove('hidden');
       loginBox.classList.add('hidden');
       clearFormError(loginForm);

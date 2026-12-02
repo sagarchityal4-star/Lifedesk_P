@@ -1,0 +1,41 @@
+Column Name,Detected Type,Suggested MySQL Type,Non-Null Count,Null Count,Missing %,Unique Count,Example Values,Description
+record_id,object (string),VARCHAR(50),1100,0,0.00%,1100,E0001 | E0002 | E0003,Unique sequential transaction/record identifier (E0001..E1100).
+user_id,object (string),VARCHAR(50),1100,0,0.00%,25,U007 | U001 | U015,Synthetic user identifier (U001..U025).
+user_name,object (string),VARCHAR(50),1100,0,0.00%,25,Anjali Mehta | Rahul Sharma | Divya Iyer,Full name of the user (anonymized in anonymized_lifedesk_export.csv).
+age_group,object (categorical),"ENUM('18-24','25-34','35-44','45-54','55+') / VARCHAR(20)",1100,0,0.00%,5,25-34 | 45-54 | 35-44,"Age bracket of the user (e.g., 18-24, 25-34, 35-44, 45-54, 55+)."
+city,object (categorical),"ENUM('Bengaluru','Chennai','Delhi','Hyderabad','Kolhapur','Mumbai','Nashik','Pune','Satara','Solapur') / VARCHAR(20)",1100,0,0.00%,10,Mumbai | Pune | Chennai,City of residence of the user.
+occupation,object (categorical),"ENUM('Business','Retired','Salaried','Self-Employed','Student') / VARCHAR(20)",1100,0,0.00%,5,Salaried | Business | Student,Employment/occupation classification of the user.
+expense_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,351,2025-10-01 | 2025-10-02 | 2025-10-03,Calendar date when the transaction occurred (YYYY-MM-DD).
+month,object (string),VARCHAR(50),1100,0,0.00%,13,2025-10 | 2025-11 | 2025-12,Year-month derived from expense_date (YYYY-MM).
+category,object (string),VARCHAR(50),1100,0,0.00%,15,Internet | Dining Out | Education,"Transaction/expense category (e.g., Groceries, Rent, Utilities)."
+description,object (string),VARCHAR(100),1066,34,3.09%,58,Broadband bill | Cafe | Software licence,Short textual description of the transaction (optional; 34 empty values).
+merchant,object (string),VARCHAR(100),1085,15,1.36%,67,Jio Fiber | Local Restaurant | University Office,Merchant/payee name for the transaction (optional; 15 empty values).
+amount_inr,float64,"DECIMAL(12,2)",1100,0,0.00%,978,700 | 1347.05 | 1677.17,Transaction monetary amount in Indian Rupees (INR).
+payment_mode,object (categorical),"ENUM('Cash','Credit Card','Debit Card','Net Banking','UPI') / VARCHAR(20)",1073,27,2.45%,5,UPI | Net Banking | Credit Card,"Payment channel used (UPI, Credit Card, Debit Card, Net Banking, Cash; 27 empty values)."
+is_recurring,object (Yes/No flag),"ENUM('Yes','No') / TINYINT(1)",1100,0,0.00%,2,Yes | No,Whether the transaction is recurring (Yes/No).
+need_type,object (categorical),"ENUM('Essential','Non-Essential') / VARCHAR(20)",1100,0,0.00%,2,Essential | Non-Essential,Budget classification of transaction (Essential vs Non-Essential).
+linked_asset,object (categorical),"ENUM('Air Conditioner','Bike','Car','General','Home Wi-Fi Router','Laptop','Smartphone') / VARCHAR(20)",1100,0,0.00%,7,Home Wi-Fi Router | General | Bike,Asset name associated with transaction (or 'General' placeholder for 778 unlinked rows).
+payment_status,object (categorical),"ENUM('Overdue','Paid','Pending') / VARCHAR(20)",1100,0,0.00%,3,Paid | Overdue | Pending,"Settlement status of the payment/bill (Paid, Pending, Overdue)."
+due_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,362,2025-10-14 | 2025-10-01 | 2025-10-10,Payment due date (YYYY-MM-DD).
+reminder_priority,object (categorical),"ENUM('High','Low','Medium') / VARCHAR(20)",1100,0,0.00%,3,High | Low | Medium,"Priority level of associated reminder (Low, Medium, High)."
+reminder_status,object (categorical),"ENUM('Completed','Open','Overdue') / VARCHAR(20)",1100,0,0.00%,3,Completed | Overdue | Open,"Completion status of associated reminder (Completed, Open, Overdue)."
+weekday,object (categorical),"ENUM('Friday','Monday','Saturday','Sunday','Thursday','Tuesday','Wednesday') / VARCHAR(20)",1100,0,0.00%,7,Wednesday | Thursday | Friday,Day of week derived from expense_date (Monday..Sunday).
+fiscal_quarter,object (categorical),"ENUM('FY2025-26 Q3','FY2025-26 Q4','FY2026-27 Q1','FY2026-27 Q2','FY2026-27 Q3') / VARCHAR(20)",1100,0,0.00%,5,FY2025-26 Q3 | FY2025-26 Q4 | FY2026-27 Q1,Indian fiscal quarter derived from expense_date (FYyyyy-yy Q1..Q4).
+monthly_income_inr,int64,"DECIMAL(12,2)",1100,0,0.00%,25,95000 | 65000 | 72000,Monthly income in INR associated with the user.
+income_spent_pct,float64,"DECIMAL(5,2)",1100,0,0.00%,682,0.74 | 2.07 | 2.33,Percentage of monthly income spent by this transaction: (amount_inr / monthly_income_inr) * 100.
+days_to_due,int64,SMALLINT,1100,0,0.00%,17,13 | 0 | 9,Day difference between due_date and expense_date (due_date - expense_date).
+reference_asset,object (categorical),"ENUM('Air Conditioner','Bike','Car','Home Wi-Fi Router','Laptop','Smartphone') / VARCHAR(20)",1100,0,0.00%,6,Home Wi-Fi Router | Bike | Laptop,Asset owned/referenced by the user in this row.
+asset_category,object (categorical),"ENUM('Appliance','Electronics','Networking','Vehicle') / VARCHAR(20)",1100,0,0.00%,4,Networking | Vehicle | Electronics,"Category of the reference asset (Vehicle, Electronics, Home Appliance, Networking)."
+asset_purchase_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,92,2022-11-05 | 2024-12-01 | 2021-11-16,Purchase date of the reference asset (YYYY-MM-DD).
+asset_purchase_price_inr,int64,"DECIMAL(12,2)",1100,0,0.00%,87,3300 | 205200 | 124100,Purchase price of the reference asset in INR.
+asset_condition,object (categorical),"ENUM('Excellent','Fair','Good','Needs Repair') / VARCHAR(20)",1100,0,0.00%,4,Fair | Good | Excellent,"Observed condition of the reference asset (Excellent, Good, Fair, Needs Repair)."
+last_service_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,89,2026-03-04 | 2025-05-02 | 2025-12-29,Most recent maintenance/service date for the reference asset (YYYY-MM-DD).
+warranty_period_months,int64,SMALLINT,1100,0,0.00%,5,24 | 60 | 12,Warranty duration in months for the reference asset.
+warranty_end_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,95,2024-11-05 | 2029-12-01 | 2022-11-16,Warranty expiration date (YYYY-MM-DD).
+warranty_status,object (categorical),"ENUM('Active','Expired','Expiring Soon') / VARCHAR(20)",1100,0,0.00%,3,Expired | Active | Expiring Soon,"Warranty validity classification (Active, Expiring Soon [<=90d], Expired) as of 2026-10-20."
+days_to_warranty_expiry,int64,SMALLINT,1100,0,0.00%,95,-714 | 1138 | -1434,Days remaining until warranty_end_date relative to snapshot date 2026-10-20.
+document_type,object (categorical),"ENUM('Driving Licence','Health Insurance Policy','PUC Certificate','Passport','Rent Agreement','Student ID Card','Vehicle Insurance Policy') / VARCHAR(24)",1100,0,0.00%,7,Driving Licence | PUC Certificate | Passport,"Type of tracked personal/official document (7 types: Driving Licence, Passport, Health Insurance Policy, PUC Certificate, Vehicle Insurance Policy, Student ID Card, Rent Agreement)."
+document_issue_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,119,2019-03-21 | 2025-11-04 | 2018-01-02,Issue date of the tracked document (YYYY-MM-DD).
+document_expiry_date,object (ISO date YYYY-MM-DD),DATE,1100,0,0.00%,119,2039-03-21 | 2026-11-04 | 2028-01-02,Expiration date of the tracked document (YYYY-MM-DD).
+document_status,object (categorical),"ENUM('Active','Expired','Expiring Soon') / VARCHAR(20)",1100,0,0.00%,3,Active | Expiring Soon | Expired,"Document validity classification (Active, Expiring Soon [<=90d], Expired) as of 2026-10-20."
+days_to_document_expiry,int64,SMALLINT,1100,0,0.00%,119,4535 | 15 | 439,Days remaining until document_expiry_date relative to snapshot date 2026-10-20.

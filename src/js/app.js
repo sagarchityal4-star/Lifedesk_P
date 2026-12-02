@@ -18,11 +18,13 @@ import { renderExpenseCategoryChart, renderMonthlyTrendChart, renderAssetCategor
 import { isConfigured } from './config/supabase.js';
 import { closeModal, showToast } from './utils/dom.js';
 import { formatDate, formatCurrency } from './utils/formatters.js';
+import { initInteractiveHeadings, setInteractiveHeadingText } from './utils/textRepel.js';
 
 async function bootstrap() {
   console.log('Initializing LifeDesk...');
 
   // Setup UI event listeners
+  initInteractiveHeadings();
   setupAuthUI();
   setupRouter();
   setupDashboardUI();
@@ -253,17 +255,63 @@ function updateReportsView() {
 function updateProfileView() {
   const user = getCurrentUser();
   const profile = getCurrentProfile();
-  if (!user) return;
+  const demoActive = isDemoMode();
+  if (!user && !demoActive) return;
+
+  const displayName = demoActive ? 'Demo Explorer' : (profile?.fullName || user.email.split('@')[0] || 'User');
+  const displayEmail = demoActive ? 'demo@lifedesk.local' : (user.email || '');
+  const displayUid = demoActive ? 'demo-explorer-sandbox-uid' : (user.id || '');
+  const displayCreated = demoActive ? 'Demo Session (In-Memory)' : formatDate(user.created_at);
+
+  const heroAvatar = document.getElementById('profile-hero-avatar');
+  const heroName = document.getElementById('profile-hero-name');
+  const heroEmail = document.getElementById('profile-hero-email');
+  const accountBadge = document.getElementById('profile-account-badge');
+  const emailBadge = document.getElementById('profile-email-badge');
+
+  if (heroAvatar) {
+    const initials = displayName.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase();
+    heroAvatar.textContent = demoActive ? '🌟' : (initials || 'U');
+  }
+  if (heroName) setInteractiveHeadingText(heroName, displayName);
+  if (heroEmail) heroEmail.textContent = displayEmail;
+  if (accountBadge) {
+    accountBadge.textContent = demoActive ? 'Demo Mode' : 'Active Account';
+    accountBadge.className = `badge ${demoActive ? 'badge-warning' : 'badge-success'}`;
+  }
+  if (emailBadge) {
+    emailBadge.textContent = demoActive ? 'Demo' : 'Verified';
+    emailBadge.className = `badge ${demoActive ? 'badge-warning' : 'badge-info'}`;
+  }
 
   const nameInput = document.getElementById('profile-display-name');
   const emailInput = document.getElementById('profile-display-email');
   const idInput = document.getElementById('profile-user-id');
   const createdInput = document.getElementById('profile-created-at');
 
-  if (nameInput) nameInput.value = profile?.fullName || 'User';
-  if (emailInput) emailInput.value = user.email || '';
-  if (idInput) idInput.value = user.id || '';
-  if (createdInput) createdInput.value = formatDate(user.created_at);
+  if (nameInput) nameInput.value = displayName;
+  if (emailInput) emailInput.value = displayEmail;
+  if (idInput) idInput.value = displayUid;
+  if (createdInput) createdInput.value = displayCreated;
+
+  const copyBtn = document.getElementById('btn-copy-uid');
+  if (copyBtn && !copyBtn.dataset.bound) {
+    copyBtn.dataset.bound = 'true';
+    copyBtn.addEventListener('click', async () => {
+      const uidVal = document.getElementById('profile-user-id')?.value || '';
+      if (!uidVal) return;
+      try {
+        await navigator.clipboard.writeText(uidVal);
+        copyBtn.textContent = 'Copied! ✓';
+        showToast('Supabase Auth UID copied to clipboard', 'success');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 2000);
+      } catch (err) {
+        showToast('Could not copy UID', 'error');
+      }
+    });
+  }
 }
 
 function setupGlobalModals() {

@@ -490,3 +490,26 @@
   line-height: 1.5;
 }
 
+/* Interactive Text Repel / Attract Typography */
+.text-repel-active {
+  user-select: text;
+}
+
+.text-repel-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.text-repel-char {
+  display: inline-block;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .text-repel-char {
+    will-change: auto;
+    transform: none !important;
+  }
+}
+

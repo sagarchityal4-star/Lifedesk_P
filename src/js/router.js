@@ -2,6 +2,7 @@
  * LifeDesk - View Router
  * Handles navigation between modules without full page reloads
  */
+import { setInteractiveHeadingText } from './utils/textRepel.js';
 
 let activeView = 'dashboard';
 const viewListeners = [];
@@ -50,9 +51,10 @@ export function navigateTo(viewName) {
       maintenance: 'Maintenance Records',
       reports: 'Analytics & Visualization Reports',
       eda: 'EDA Lab & Exploratory Analytics',
-      profile: 'User Profile & Settings'
+      profile: 'User Profile & Settings',
+      team: 'Team & Contributions'
     };
-    pageTitle.textContent = titles[viewName] || 'LifeDesk';
+    setInteractiveHeadingText(pageTitle, titles[viewName] || 'LifeDesk');
   }
 
   // Close mobile sidebar if open

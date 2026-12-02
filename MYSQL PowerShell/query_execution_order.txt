@@ -1,0 +1,76 @@
+================================================================================
+LIFEDESK – MYSQL POWERSHELL EXECUTION ORDER
+Database: lifedesk_presentation_db (MySQL 8.0+ / InnoDB)
+================================================================================
+
+SECTION 1: REQUIRED DATABASE SETUP FILES (Run Strictly In Order 01 -> 04)
+--------------------------------------------------------------------------------
+01_database_setup.sql
+    Creates & selects `lifedesk_presentation_db` (utf8mb4 / utf8mb4_unicode_ci).
+
+02_create_tables.sql
+    Creates all 7 normalized BCNF InnoDB tables, PKs, FKs, UNIQUE, CHECK,
+    DEFAULT constraints, and core B-Tree indexes.
+
+03_insert_complete_dataset.sql
+    Loads the complete normalized dataset from public/data/lifedesk_dataset.csv
+    (25 users, 15 categories, 6 asset_types, 95 assets, 125 documents,
+     1,100 expenses with 'General'->NULL, and 1,100 reminders).
+
+04_verify_database.sql
+    Audits row counts, duplicate PK checks, orphan FK checks, NULL counts,
+    category/asset links, and ₹2,540,288.79 / ₹18,783,700.00 financial sums.
+
+
+SECTION 2: QUERY & DBMS CONCEPT DEMONSTRATION FILES (Run 05 -> 16)
+--------------------------------------------------------------------------------
+05_basic_queries.sql
+    Beginner SELECT, LIMIT, DISTINCT, and COUNT(*) queries.
+
+06_filtering_sorting_queries.sql
+    WHERE, AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL, IS NOT NULL, ORDER BY, LIMIT.
+
+07_aggregate_queries.sql
+    COUNT(*), COUNT(col), SUM(), AVG(), MIN(), MAX() & asset deduplication check.
+
+08_group_by_having_queries.sql
+    Category, payment mode, user, monthly, status grouping + HAVING filters.
+
+09_join_queries.sql
+    INNER JOIN, LEFT JOIN (NULL asset preservation), RIGHT JOIN, multi-table & SELF JOIN.
+
+10_subqueries.sql
+    Single-row, multiple-row (IN), EXISTS, NOT EXISTS, and correlated subqueries.
+
+11_advanced_queries.sql
+    CASE, CTEs (WITH), Window Functions (ROW_NUMBER, RANK, DENSE_RANK, running SUM),
+    CURDATE() countdowns, and string formatting.
+
+12_views.sql
+    Creates & queries vw_user_expenses, vw_category_spending, vw_asset_details,
+    and vw_expiring_documents.
+
+13_constraints_demonstration.sql
+    Demonstrates DEFAULT (with ROLLBACK) + safe handler-caught negative tests for
+    PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK, and ON DELETE RESTRICT.
+
+14_transactions.sql
+    Demonstrates InnoDB ACID properties: START TRANSACTION, COMMIT, ROLLBACK,
+    SAVEPOINT, ROLLBACK TO SAVEPOINT, and CASCADE cleanup.
+
+15_indexes_and_performance.sql
+    Demonstrates SHOW INDEX, UNIQUE INDEX, CREATE INDEX idx_expenses_amount,
+    and before/after EXPLAIN query plans.
+
+16_presentation_demo.sql
+    Curated 18-query non-destructive classroom demo script with spoken notes
+    (requires 01, 02, 03, and 12 to have been run).
+
+
+SECTION 3: OPTIONAL DESTRUCTIVE UTILITY (DO NOT RUN DURING NORMAL SETUP)
+--------------------------------------------------------------------------------
+17_reset_database.sql
+    *** WARNING *** Permanently DROPS ONLY `lifedesk_presentation_db`!
+    DO NOT run during normal setup or before your professor grades your database.
+    Use only when you explicitly want to wipe and rebuild from 01_database_setup.sql.
+================================================================================

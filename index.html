@@ -6,7 +6,7 @@
   <title>LifeDesk — Your Personal Management System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/css/main.css" />
   <link rel="stylesheet" href="/src/css/layout.css" />
   <link rel="stylesheet" href="/src/css/components.css" />
@@ -26,67 +26,267 @@
   </div>
 
   <!-- Supabase Configuration Warning Banner -->
-  <div id="config-warning-banner" class="hidden" style="background: #fef3c7; color: #92400e; padding: 0.85rem 1.5rem; border-bottom: 2px solid #f59e0b; font-size: 0.9rem;">
-    <strong>⚠️ Supabase Configuration Missing:</strong> Please create a <code>.env.local</code> file in your project folder with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>. Check <code>.env.example</code> for details.
+  <div id="config-warning-banner" class="config-toast-banner hidden" role="alert">
+    <div class="config-toast-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="config-toast-text">
+      <strong>Supabase Configuration Missing:</strong> Please create a <code>.env.local</code> file in your project folder with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>. Check <code>.env.example</code> for details.
+    </div>
+    <button type="button" id="btn-dismiss-config-banner" class="config-toast-close" aria-label="Dismiss configuration warning">&times;</button>
   </div>
 
   <!-- AUTH / LANDING WRAPPER -->
-  <div id="auth-wrapper" class="auth-hero-section">
-    <div class="auth-logo">
-      <span>🗂️</span> LifeDesk
-    </div>
-    <div class="auth-subtitle">Your Integrated Personal Management System</div>
+  <div id="auth-wrapper" class="auth-split-layout">
 
-    <div class="auth-tabs">
-      <button id="tab-login" class="auth-tab active">Sign In</button>
-      <button id="tab-register" class="auth-tab">Create Account</button>
-    </div>
+    <!-- Left Panel: Atmospheric Brand & Value Showcase -->
+    <aside class="auth-showcase-panel">
+      <div class="auth-showcase-bg" aria-hidden="true">
+        <div class="auth-mesh-orb auth-mesh-orb-1"></div>
+        <div class="auth-mesh-orb auth-mesh-orb-2"></div>
+        <div class="auth-mesh-orb auth-mesh-orb-3"></div>
+        <div class="auth-dot-grid"></div>
+      </div>
 
-    <!-- Login Box -->
-    <div id="login-box">
-      <form id="login-form">
-        <div class="form-group text-left">
-          <label class="form-label" for="login-email">Email Address</label>
-          <input type="email" id="login-email" class="form-control" placeholder="name@example.com" required autocomplete="email" />
+      <div class="auth-showcase-content">
+        <div class="auth-brand-bar">
+          <div class="auth-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <path d="M14 17.5h7M17.5 14v7"/>
+            </svg>
+          </div>
+          <span class="auth-brand-name">LifeDesk</span>
+          <span class="auth-brand-pill">Personal OS</span>
         </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="login-password">Password</label>
-          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In to LifeDesk</button>
-      </form>
-    </div>
 
-    <!-- Register Box -->
-    <div id="register-box" class="hidden">
-      <form id="register-form">
-        <div class="form-group text-left">
-          <label class="form-label" for="register-name">Full Name</label>
-          <input type="text" id="register-name" class="form-control" placeholder="e.g. Rahul Sharma" required />
+        <div class="auth-hero-copy">
+          <h1 class="auth-hero-headline" data-text-repel data-repel-mode="repel" data-repel-radius="115" data-repel-strength="28" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">Your entire life, organized in one calm workspace.</h1>
+          <p class="auth-hero-subheadline">
+            LifeDesk unifies daily tasks, expenses &amp; cashflow, asset warranties, recurring bills, and critical document expiries in a single private dashboard.
+          </p>
         </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="register-email">Email Address</label>
-          <input type="email" id="register-email" class="form-control" placeholder="name@example.com" required autocomplete="email" />
-        </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="register-password">Password (min 6 characters)</label>
-          <input type="password" id="register-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
-        </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="register-confirm-password">Confirm Password</label>
-          <input type="password" id="register-confirm-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Create Account</button>
-      </form>
-    </div>
 
-    <!-- Explore Demo Option -->
-    <div class="auth-demo-prompt">
-      <p style="margin-bottom: 0.5rem;">Want to test LifeDesk before creating an account?</p>
-      <button type="button" id="btn-explore-demo" class="btn btn-secondary" style="width: 100%;">
-        🌟 Explore Demo Mode (Pre-populated Example Data)
-      </button>
-    </div>
+        <!-- Layered Glassmorphic UI Preview Widgets -->
+        <div class="auth-preview-stage" aria-hidden="true">
+          <!-- Widget 1: Daily Focus & Reminders -->
+          <div class="glass-widget glass-widget-focus">
+            <div class="glass-widget-header">
+              <span class="glass-widget-title">
+                <span class="status-dot dot-indigo"></span>
+                Today's Focus
+              </span>
+              <span class="glass-pill">3 Active</span>
+            </div>
+            <div class="glass-checklist">
+              <div class="glass-check-item done">
+                <span class="glass-check-box">✓</span>
+                <span class="glass-check-text">Review monthly budget &amp; UPI spend</span>
+                <span class="glass-tag tag-muted">Done</span>
+              </div>
+              <div class="glass-check-item">
+                <span class="glass-check-box"></span>
+                <span class="glass-check-text">Pay MSEDCL electricity bill</span>
+                <span class="glass-tag tag-danger">High</span>
+              </div>
+              <div class="glass-check-item">
+                <span class="glass-check-box"></span>
+                <span class="glass-check-text">Renew Bike PUC certificate</span>
+                <span class="glass-tag tag-amber">2d left</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget 2: Finance & Cashflow Summary -->
+          <div class="glass-widget glass-widget-finance">
+            <div class="glass-widget-header">
+              <span class="glass-widget-title">
+                <span class="status-dot dot-emerald"></span>
+                Monthly Cashflow
+              </span>
+              <span class="glass-delta">+61% saved</span>
+            </div>
+            <div class="glass-metric-row">
+              <div>
+                <div class="glass-metric-label">Income</div>
+                <div class="glass-metric-val">₹65,000</div>
+              </div>
+              <div class="glass-metric-divider"></div>
+              <div>
+                <div class="glass-metric-label">Expenses</div>
+                <div class="glass-metric-val text-rose-soft">₹24,999</div>
+              </div>
+            </div>
+            <div class="glass-progress-track">
+              <div class="glass-progress-fill" style="width: 38%;"></div>
+            </div>
+          </div>
+
+          <!-- Widget 3: Vault & Warranties -->
+          <div class="glass-widget glass-widget-vault">
+            <div class="glass-widget-header">
+              <span class="glass-widget-title">
+                <span class="status-dot dot-cyan"></span>
+                Vault &amp; Warranties
+              </span>
+              <span class="glass-pill">3NF Encrypted</span>
+            </div>
+            <div class="glass-vault-rows">
+              <div class="glass-vault-row">
+                <span>MacBook Air M2</span>
+                <span class="glass-tag tag-emerald">AppleCare+</span>
+              </div>
+              <div class="glass-vault-row">
+                <span>Health Insurance</span>
+                <span class="glass-tag tag-amber">Expiring Soon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-showcase-footer">
+          <div class="auth-trust-item">
+            <span class="trust-check">✓</span> Row-Level Security (RLS)
+          </div>
+          <div class="auth-trust-item">
+            <span class="trust-check">✓</span> Real-time Chart.js Analytics
+          </div>
+          <div class="auth-trust-item">
+            <span class="trust-check">✓</span> Built-in EDA Lab
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Clean High-Contrast Authentication Card -->
+    <main class="auth-form-panel">
+      <div class="auth-mobile-brand">
+        <div class="auth-brand-mark auth-brand-mark-dark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M14 17.5h7M17.5 14v7"/>
+          </svg>
+        </div>
+        <span class="auth-mobile-title">LifeDesk</span>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2 id="auth-card-heading" class="auth-card-title" data-text-repel data-repel-mode="repel" data-repel-radius="100" data-repel-strength="18" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">Welcome back</h2>
+          <p id="auth-card-subtitle" class="auth-card-subtitle">Sign in to access your personal workspace.</p>
+        </div>
+
+        <!-- Segmented Pill Tabs -->
+        <div id="auth-tabs-container" class="auth-tabs" role="tablist">
+          <div class="auth-tab-indicator" aria-hidden="true"></div>
+          <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <!-- Login Box -->
+        <div id="login-box">
+          <form id="login-form" novalidate>
+            <div class="form-group text-left">
+              <label class="form-label" for="login-email">Email address</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="login-email" class="form-control auth-input" placeholder="name@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="login-password">Password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="login-password" class="form-control auth-input auth-input-pw" placeholder="Enter your password" required autocomplete="current-password" />
+                <button type="button" class="password-toggle-btn" data-target="login-password" aria-label="Show password" title="Show or hide password">
+                  <svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-auth-primary">Sign In to LifeDesk</button>
+          </form>
+        </div>
+
+        <!-- Register Box -->
+        <div id="register-box" class="hidden">
+          <form id="register-form" novalidate>
+            <div class="form-group text-left">
+              <label class="form-label" for="register-name">Full name</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" id="register-name" class="form-control auth-input" placeholder="e.g. Rahul Sharma" required />
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="register-email">Email address</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="register-email" class="form-control auth-input" placeholder="name@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="register-password">Password <span class="label-hint">(min 6 characters)</span></label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="register-password" class="form-control auth-input auth-input-pw" placeholder="Create a password" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="password-toggle-btn" data-target="register-password" aria-label="Show password" title="Show or hide password">
+                  <svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="register-confirm-password">Confirm password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <input type="password" id="register-confirm-password" class="form-control auth-input auth-input-pw" placeholder="Re-enter password" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="password-toggle-btn" data-target="register-confirm-password" aria-label="Show password" title="Show or hide password">
+                  <svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-auth-primary">Create Account</button>
+          </form>
+        </div>
+
+        <!-- Explore Demo Card -->
+        <div class="auth-demo-card">
+          <div class="auth-demo-card-top">
+            <span class="auth-demo-badge">✨ Instant Sandbox</span>
+            <span class="auth-demo-hint">No account required</span>
+          </div>
+          <p class="auth-demo-desc">Want to test LifeDesk before creating an account?</p>
+          <button type="button" id="btn-explore-demo" class="btn btn-demo-cta">
+            <span>Explore Demo Mode</span>
+            <span class="demo-sub-label">(Pre-populated Example Data)</span>
+          </button>
+        </div>
+      </div>
+    </main>
   </div>
 
   <!-- AUTHENTICATED APP SHELL -->
@@ -133,6 +333,9 @@
         <a class="nav-link" data-view="profile">
           <span class="icon">👤</span> Profile
         </a>
+        <a class="nav-link" data-view="team">
+          <span class="icon">👥</span> Team &amp; Contributions
+        </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -153,7 +356,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
-          <h1 id="current-page-title" class="page-title">Dashboard Overview</h1>
+          <h1 id="current-page-title" class="page-title" data-text-repel data-repel-mode="repel" data-repel-radius="105" data-repel-strength="20" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">Dashboard Overview</h1>
         </div>
         <div class="topbar-right flex items-center gap-2">
           <button id="btn-toggle-demo-topbar" class="btn btn-sm btn-secondary" title="Explore sample data">🌟 Demo Mode</button>
@@ -166,104 +369,148 @@
 
         <!-- 1. DASHBOARD VIEW -->
         <section id="view-dashboard" class="view-section active">
-          <!-- Stat Cards -->
-          <div class="stat-grid">
-            <div class="stat-card" data-goto="expenses">
-              <div class="stat-info">
-                <div class="stat-label">This Month's Spending</div>
-                <div id="stat-monthly-expense" class="stat-value">₹0.00</div>
+          <!-- Command Center Sub-Header & Live Summary Pills -->
+          <div class="dash-command-bar">
+            <div class="dash-summary-pills">
+              <div class="dash-summary-pill">
+                <span class="dash-pill-dot dot-emerald"></span>
+                <span class="dash-pill-label">Net Cashflow</span>
+                <strong id="dash-summary-net" class="dash-pill-value tabular-nums">₹0.00</strong>
               </div>
-              <div class="stat-icon danger">💳</div>
-            </div>
-
-            <div class="stat-card" data-goto="assets">
-              <div class="stat-info">
-                <div class="stat-label">Total Assets Value</div>
-                <div id="stat-total-assets" class="stat-value">₹0.00 (0)</div>
+              <div class="dash-summary-pill">
+                <span class="dash-pill-dot dot-amber"></span>
+                <span class="dash-pill-label">Upcoming Dues</span>
+                <strong id="dash-summary-dues" class="dash-pill-value tabular-nums">₹0.00</strong>
               </div>
-              <div class="stat-icon primary">💻</div>
-            </div>
-
-            <div class="stat-card" data-goto="bills">
-              <div class="stat-info">
-                <div class="stat-label">Pending Bills</div>
-                <div id="stat-pending-bills" class="stat-value">₹0.00 (0)</div>
+              <div class="dash-summary-pill">
+                <span class="dash-pill-dot dot-rose"></span>
+                <span class="dash-pill-label">Urgent / Overdue</span>
+                <strong id="dash-summary-urgent" class="dash-pill-value tabular-nums">0 Items</strong>
               </div>
-              <div class="stat-icon warning">🧾</div>
-            </div>
-
-            <div class="stat-card" data-goto="reminders">
-              <div class="stat-info">
-                <div class="stat-label">Pending Reminders</div>
-                <div id="stat-pending-reminders" class="stat-value">0 Tasks</div>
-              </div>
-              <div class="stat-icon info">⏰</div>
-            </div>
-
-            <div class="stat-card" data-goto="documents">
-              <div class="stat-info">
-                <div class="stat-label">Expiring Documents</div>
-                <div id="stat-expiring-docs" class="stat-value">0 Documents</div>
-              </div>
-              <div class="stat-icon warning">📁</div>
             </div>
           </div>
 
-          <!-- Quick Action Bar -->
-          <div class="card" style="margin-bottom: 2rem;">
-            <div class="card-body flex items-center justify-between" style="padding: 1rem 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
-              <span class="font-semibold text-muted" style="font-size: 0.9rem;">⚡ Quick Actions:</span>
-              <div class="flex gap-2" style="flex-wrap: wrap;">
-                <button id="btn-quick-expense" class="btn btn-sm btn-primary">+ Add Expense</button>
-                <button id="btn-quick-asset" class="btn btn-sm btn-secondary">+ Add Asset</button>
-                <button id="btn-quick-doc" class="btn btn-sm btn-secondary">+ Add Document</button>
-                <button id="btn-quick-bill" class="btn btn-sm btn-secondary">+ Add Bill</button>
-                <button id="btn-quick-reminder" class="btn btn-sm btn-secondary">+ Add Reminder</button>
+          <!-- Quick Action Toolbar -->
+          <div class="dash-quick-bar">
+            <span class="dash-quick-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Quick Actions
+            </span>
+            <div class="dash-quick-actions">
+              <button id="btn-quick-expense" class="btn btn-sm dash-btn-primary">+ Add Expense</button>
+              <button id="btn-quick-asset" class="btn btn-sm dash-btn-ghost">+ Add Asset</button>
+              <button id="btn-quick-doc" class="btn btn-sm dash-btn-ghost">+ Add Document</button>
+              <button id="btn-quick-bill" class="btn btn-sm dash-btn-ghost">+ Add Bill</button>
+              <button id="btn-quick-reminder" class="btn btn-sm dash-btn-ghost">+ Add Reminder</button>
+            </div>
+          </div>
+
+          <!-- Top KPI Stat Cards -->
+          <div class="dash-kpi-grid">
+            <div class="dash-kpi-card" data-goto="expenses">
+              <div class="dash-kpi-top">
+                <span class="stat-label">This Month's Spending</span>
+                <div class="dash-kpi-icon kpi-rose">💳</div>
               </div>
+              <div id="stat-monthly-expense" class="dash-kpi-value tabular-nums">₹0.00</div>
+              <div class="dash-kpi-progress">
+                <div id="stat-monthly-expense-bar" class="dash-kpi-progress-fill" style="width: 0%;"></div>
+              </div>
+              <div id="stat-monthly-expense-sub" class="dash-kpi-sub tabular-nums">Tracked total: ₹0.00</div>
+            </div>
+
+            <div class="dash-kpi-card" data-goto="assets">
+              <div class="dash-kpi-top">
+                <span class="stat-label">Total Assets Value</span>
+                <div class="dash-kpi-icon kpi-indigo">💻</div>
+              </div>
+              <div id="stat-total-assets" class="dash-kpi-value tabular-nums">₹0.00 (0)</div>
+              <div id="stat-total-assets-sub" class="dash-kpi-sub">No assets registered yet</div>
+            </div>
+
+            <div class="dash-kpi-card" data-goto="bills">
+              <div class="dash-kpi-top">
+                <span class="stat-label">Pending Bills</span>
+                <div class="dash-kpi-icon kpi-amber">🧾</div>
+              </div>
+              <div id="stat-pending-bills" class="dash-kpi-value tabular-nums">₹0.00 (0)</div>
+              <div id="stat-pending-bills-sub" class="dash-kpi-sub">All bills settled</div>
+            </div>
+
+            <div class="dash-kpi-card" data-goto="reminders">
+              <div class="dash-kpi-top">
+                <span class="stat-label">Pending Reminders</span>
+                <div class="dash-kpi-icon kpi-sky">⏰</div>
+              </div>
+              <div id="stat-pending-reminders" class="dash-kpi-value tabular-nums">0 Tasks</div>
+              <div id="stat-pending-reminders-sub" class="dash-kpi-sub">No pending priorities</div>
+            </div>
+
+            <div class="dash-kpi-card" data-goto="documents">
+              <div class="dash-kpi-top">
+                <span class="stat-label">Expiring Documents</span>
+                <div class="dash-kpi-icon kpi-violet">📁</div>
+              </div>
+              <div id="stat-expiring-docs" class="dash-kpi-value tabular-nums">0 Documents</div>
+              <div id="stat-expiring-docs-sub" class="dash-kpi-sub">All documents valid</div>
             </div>
           </div>
 
           <!-- Dashboard Charts -->
-          <div class="charts-grid">
-            <div class="card chart-card">
-              <div class="card-header">
-                <h3 class="card-title">Expense Category Breakdown</h3>
+          <div class="charts-grid dash-charts-grid">
+            <div class="card dash-card chart-card">
+              <div class="card-header dash-card-header">
+                <div>
+                  <h3 class="card-title">Expense Category Breakdown</h3>
+                  <p class="dash-card-subtitle">Share of total recorded expenditure</p>
+                </div>
+                <span id="dash-chart-cat-badge" class="dash-count-badge">0 Categories</span>
               </div>
               <div class="card-body">
-                <div class="chart-canvas-container">
+                <div class="chart-canvas-container dash-chart-box">
                   <canvas id="chart-expense-category"></canvas>
                 </div>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
-                <h3 class="card-title">Monthly Cashflow (Income vs Expenses)</h3>
+            <div class="card dash-card chart-card">
+              <div class="card-header dash-card-header">
+                <div>
+                  <h3 class="card-title">Monthly Cashflow (Income vs Expenses)</h3>
+                  <p class="dash-card-subtitle">Net savings &amp; monthly outflow comparison</p>
+                </div>
+                <span id="dash-chart-trend-badge" class="dash-count-badge">Monthly</span>
               </div>
               <div class="card-body">
-                <div class="chart-canvas-container">
+                <div class="chart-canvas-container dash-chart-box">
                   <canvas id="chart-monthly-trend"></canvas>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Upcoming Attention Items Section -->
-          <div class="dashboard-split">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Upcoming Bills Due Soon</h3>
-                <button class="btn btn-sm btn-secondary" onclick="navigateTo('bills')">View All</button>
+          <!-- Upcoming Attention Items Section (2-Column Grid) -->
+          <div class="dash-ops-grid">
+            <div class="card dash-card">
+              <div class="card-header dash-card-header">
+                <div class="dash-header-with-badge">
+                  <h3 class="card-title">Upcoming Bills Due Soon</h3>
+                  <span id="badge-due-bills-count" class="dash-count-badge">0</span>
+                </div>
+                <button type="button" class="btn btn-sm dash-btn-link" data-goto="bills">View All &rarr;</button>
               </div>
               <div class="card-body">
                 <div id="dashboard-due-bills" class="due-item-list"></div>
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Expiring Documents</h3>
-                <button class="btn btn-sm btn-secondary" onclick="navigateTo('documents')">View All</button>
+            <div class="card dash-card">
+              <div class="card-header dash-card-header">
+                <div class="dash-header-with-badge">
+                  <h3 class="card-title">Expiring Documents</h3>
+                  <span id="badge-expiring-docs-count" class="dash-count-badge">0</span>
+                </div>
+                <button type="button" class="btn btn-sm dash-btn-link" data-goto="documents">View All &rarr;</button>
               </div>
               <div class="card-body">
                 <div id="dashboard-expiring-docs" class="due-item-list"></div>
@@ -272,10 +519,13 @@
           </div>
 
           <!-- Pending Reminders Row -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">Pending Reminders & Tasks</h3>
-              <button class="btn btn-sm btn-secondary" onclick="navigateTo('reminders')">Manage Reminders</button>
+          <div class="card dash-card">
+            <div class="card-header dash-card-header">
+              <div class="dash-header-with-badge">
+                <h3 class="card-title">Pending Reminders &amp; Tasks</h3>
+                <span id="badge-pending-reminders-count" class="dash-count-badge">0</span>
+              </div>
+              <button type="button" class="btn btn-sm dash-btn-link" data-goto="reminders">Manage Reminders &rarr;</button>
             </div>
             <div class="card-body">
               <div id="dashboard-pending-reminders" class="due-item-list"></div>
@@ -332,7 +582,7 @@
             </div>
             <div id="expenses-empty-state" class="empty-state hidden">
               <div class="empty-state-icon">💳</div>
-              <div class="empty-state-title">No expenses or income recorded yet</div>
+              <div class="empty-state-title" data-text-repel data-repel-mode="repel" data-repel-radius="100" data-repel-strength="20" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">No expenses or income recorded yet</div>
               <div class="empty-state-text">Track your everyday spending, bills, and earnings in one organized table.</div>
               <button class="btn btn-primary" onclick="openExpenseModal()">+ Add Your First Record</button>
             </div>
@@ -382,7 +632,7 @@
             </div>
             <div id="assets-empty-state" class="empty-state hidden">
               <div class="empty-state-icon">💻</div>
-              <div class="empty-state-title">No assets registered yet</div>
+              <div class="empty-state-title" data-text-repel data-repel-mode="repel" data-repel-radius="100" data-repel-strength="20" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">No assets registered yet</div>
               <div class="empty-state-text">Keep track of your bike, laptop, smartphone, home appliances, and their warranties.</div>
               <button class="btn btn-primary" onclick="openAssetModal()">+ Register New Asset</button>
             </div>
@@ -433,7 +683,7 @@
             </div>
             <div id="documents-empty-state" class="empty-state hidden">
               <div class="empty-state-icon">📁</div>
-              <div class="empty-state-title">No documents logged yet</div>
+              <div class="empty-state-title" data-text-repel data-repel-mode="repel" data-repel-radius="100" data-repel-strength="20" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">No documents logged yet</div>
               <div class="empty-state-text">Never miss a passport renewal, driving licence renewal, or insurance expiry again.</div>
               <button class="btn btn-primary" onclick="openDocumentModal()">+ Add Your First Document</button>
             </div>
@@ -525,7 +775,7 @@
             </div>
             <div id="reminders-empty-state" class="empty-state hidden">
               <div class="empty-state-icon">⏰</div>
-              <div class="empty-state-title">No reminders created yet</div>
+              <div class="empty-state-title" data-text-repel data-repel-mode="repel" data-repel-radius="100" data-repel-strength="20" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">No reminders created yet</div>
               <div class="empty-state-text">Keep your daily to-dos and project milestones on track with deadlines and priorities.</div>
               <button class="btn btn-primary" onclick="openReminderModal()">+ Add New Reminder</button>
             </div>
@@ -639,69 +889,89 @@
 
         <!-- EDA LAB VIEW (Data Analytics & Exploratory Data Analysis) -->
         <section id="view-eda" class="view-section">
-          <!-- Dataset Overview Header -->
-          <div class="card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
-            <div class="card-body" style="padding: 1.25rem 1.5rem;">
-              <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-                <div>
-                  <h2 style="font-size: 1.35rem; font-weight: 700; color: #1e1b4b; margin-bottom: 0.25rem;">
-                    🔬 LifeDesk Exploratory Data Analysis (EDA) Lab
-                  </h2>
-                  <p class="text-muted" style="margin: 0; font-size: 0.9rem;">
-                    Academic dataset analytics suite evaluating <strong>1,100 synthetic personal finance records</strong> across DBMS 3NF entity structures, data cleaning audits, descriptive statistics, and interactive Chart.js visualizations.
-                  </p>
+          <!-- Colorful Gradient Hero Header & Action Toolbar -->
+          <div class="eda-hero-card">
+            <div class="eda-hero-grid-bg" aria-hidden="true"></div>
+            <div class="eda-hero-inner">
+              <div class="eda-hero-left">
+                <div class="eda-hero-title-row">
+                  <span class="eda-flask-badge" aria-hidden="true">🔬</span>
+                  <h2 class="eda-hero-title" data-text-repel data-repel-mode="repel" data-repel-radius="115" data-repel-strength="24" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">LifeDesk Exploratory Data Analysis (EDA) Lab</h2>
                 </div>
-                <div class="flex items-center gap-2" style="flex-wrap: wrap;">
-                  <button id="btn-eda-simulate-clean" class="btn btn-sm btn-secondary" title="Run non-destructive audit test">🧹 Run Cleaning Audit</button>
-                  <button id="btn-eda-download-csv" class="btn btn-sm btn-primary" title="Download synthetic dataset as CSV">⬇️ Download CSV</button>
-                  <label class="btn btn-sm btn-secondary" style="margin: 0; cursor: pointer;" title="Upload custom CSV for client-side evaluation">
-                    📂 Upload Custom CSV
-                    <input type="file" id="eda-csv-upload-input" accept=".csv" class="hidden" />
-                  </label>
+                <p class="eda-hero-subtitle">
+                  Interactive data science studio evaluating <strong>1,100 synthetic personal finance records</strong>—combining automated data quality audits, parametric statistics, and live Chart.js visual insights.
+                </p>
+                <div class="eda-domain-pills">
+                  <span class="eda-domain-pill pill-indigo">DBMS 3NF Entity Model</span>
+                  <span class="eda-domain-pill pill-emerald">Automated Data Cleaning</span>
+                  <span class="eda-domain-pill pill-violet">Parametric Stats</span>
+                  <span class="eda-domain-pill pill-cyan">Chart.js Visuals</span>
                 </div>
+              </div>
+
+              <div class="eda-hero-actions">
+                <button id="btn-eda-simulate-clean" type="button" class="btn btn-sm eda-btn-audit" title="Run non-destructive audit test">
+                  <span>✨ Run Cleaning Audit</span>
+                </button>
+                <button id="btn-eda-download-csv" type="button" class="btn btn-sm eda-btn-download" title="Download synthetic dataset as CSV">
+                  <span>⬇️ Download CSV</span>
+                </button>
+                <label id="eda-upload-dropzone" class="btn btn-sm eda-btn-upload" title="Upload custom CSV for client-side evaluation">
+                  <span>📂 Upload Custom CSV</span>
+                  <input type="file" id="eda-csv-upload-input" accept=".csv" class="hidden" />
+                </label>
+                <span id="eda-audit-live-badge" class="eda-audit-live-badge hidden">✓ Audit Passed</span>
               </div>
             </div>
           </div>
 
-          <!-- Overview Stat Cards -->
-          <div class="stat-grid" style="margin-bottom: 1.5rem;">
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Total Analyzed Records</div>
-                <div id="eda-total-rows" class="stat-value">1,100</div>
+          <!-- Color-Coded KPI Summary Cards -->
+          <div class="eda-kpi-grid">
+            <div class="eda-kpi-card kpi-theme-indigo">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Total Analyzed Records</span>
+                <span class="eda-kpi-icon icon-theme-indigo">🔢</span>
               </div>
-              <div class="stat-icon primary">🔢</div>
+              <div id="eda-total-rows" class="eda-kpi-value tabular-nums">1,100</div>
+              <div class="eda-kpi-caption">Synthetic 3NF finance entries</div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Feature Columns</div>
-                <div id="eda-total-cols" class="stat-value">12</div>
+            <div class="eda-kpi-card kpi-theme-violet">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Feature Columns</span>
+                <span class="eda-kpi-icon icon-theme-violet">📐</span>
               </div>
-              <div class="stat-icon info">📐</div>
+              <div id="eda-total-cols" class="eda-kpi-value tabular-nums">40</div>
+              <div class="eda-kpi-caption">Categorical &amp; numerical attributes</div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Sample Total Spend</div>
-                <div id="eda-total-spend" class="stat-value text-danger">₹0.00</div>
+            <div class="eda-kpi-card kpi-theme-emerald">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Sample Total Spend</span>
+                <span class="eda-kpi-icon icon-theme-emerald">💳</span>
               </div>
-              <div class="stat-icon danger">💳</div>
+              <div id="eda-total-spend" class="eda-kpi-value tabular-nums">₹0.00</div>
+              <div class="eda-kpi-caption">Cumulative dataset expenditure</div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Dataset Time Horizon</div>
-                <div id="eda-date-range" class="stat-value" style="font-size: 1rem; line-height: 1.4;">2024-01-01 to 2026-11-20</div>
+            <div class="eda-kpi-card kpi-theme-amber">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Dataset Time Horizon</span>
+                <span class="eda-kpi-icon icon-theme-amber">📅</span>
               </div>
-              <div class="stat-icon warning">📅</div>
+              <div id="eda-date-range" class="eda-kpi-value eda-kpi-date tabular-nums">2025-10-01 to 2026-10-19</div>
+              <div id="eda-date-span-caption" class="eda-kpi-caption">Historical transaction span</div>
             </div>
           </div>
 
           <!-- Section 1: Data Cleaning & Integrity Summary -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">1. Data Quality & Cleaning Audit Summary</h3>
+          <div class="card eda-section-card eda-accent-emerald">
+            <div class="card-header eda-card-header">
+              <div>
+                <h3 class="card-title">1. Data Quality &amp; Cleaning Audit Summary</h3>
+                <p class="eda-card-sub">Automated integrity verification across primary keys, missingness, and currency constraints</p>
+              </div>
+              <span class="badge badge-success">Pipeline Ready</span>
             </div>
             <div class="card-body">
               <div id="eda-cleaning-summary">
@@ -710,20 +980,23 @@
             </div>
           </div>
 
-          <!-- Section 2: Descriptive Statistics Table -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">2. Parametric Descriptive Statistics</h3>
+          <!-- Section 2: Parametric Descriptive Statistics Table -->
+          <div class="card eda-section-card eda-accent-indigo">
+            <div class="card-header eda-card-header">
+              <div>
+                <h3 class="card-title">2. Parametric Descriptive Statistics</h3>
+                <p class="eda-card-sub">Tip: When <strong>Mean (&mu;) &gt; Median (Q2)</strong>, the distribution is right-skewed—high-value outliers pull the average upward.</p>
+              </div>
             </div>
             <div class="table-responsive">
-              <table class="data-table">
+              <table class="data-table eda-stats-table">
                 <thead>
                   <tr>
                     <th>Variable (Feature)</th>
                     <th>Count (N)</th>
-                    <th>Mean (μ)</th>
+                    <th>Mean (&mu;)</th>
                     <th>Median (Q2)</th>
-                    <th>Std Dev (σ)</th>
+                    <th>Std Dev (&sigma;)</th>
                     <th>Min</th>
                     <th>Max</th>
                   </tr>
@@ -735,60 +1008,78 @@
             </div>
           </div>
 
-          <!-- Section 3: Visualizations Grid -->
-          <div class="card-header" style="padding-left: 0; padding-right: 0; margin-bottom: 0.75rem;">
+          <!-- Section 3: Interactive Exploratory Visualizations -->
+          <div class="eda-section-heading">
             <h3 class="card-title" style="font-size: 1.15rem;">3. Interactive Exploratory Visualizations</h3>
+            <span class="eda-section-tag">Live Chart.js Studio</span>
           </div>
-          <div class="charts-grid">
-            <div class="card chart-card">
-              <div class="card-header">
+
+          <div class="charts-grid eda-charts-grid">
+            <div class="card eda-section-card eda-accent-indigo chart-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">Monthly Expenditure Trend</h3>
+                <span class="badge badge-info">Gradient Trend</span>
               </div>
-              <div class="card-body">
+              <div class="card-body eda-chart-body">
                 <div class="chart-canvas-container">
                   <canvas id="eda-chart-monthly"></canvas>
                 </div>
+                <p id="eda-takeaway-monthly" class="eda-chart-takeaway">Loading monthly trend insight...</p>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
+            <div class="card eda-section-card eda-accent-violet chart-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">Spending by Category Distribution</h3>
+                <span class="badge badge-neutral">Category Share</span>
               </div>
-              <div class="card-body">
+              <div class="card-body eda-chart-body">
                 <div class="chart-canvas-container">
                   <canvas id="eda-chart-category"></canvas>
                 </div>
+                <p id="eda-takeaway-category" class="eda-chart-takeaway">Loading category insight...</p>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
+            <div class="card eda-section-card eda-accent-cyan chart-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">Payment Mode Share</h3>
+                <span class="badge badge-info">Channel Adoption</span>
               </div>
-              <div class="card-body">
+              <div class="card-body eda-chart-body">
                 <div class="chart-canvas-container">
                   <canvas id="eda-chart-payment"></canvas>
                 </div>
+                <p id="eda-takeaway-payment" class="eda-chart-takeaway">Loading payment channel insight...</p>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
-                <h3 class="card-title">Need Classification (Essential vs Non-Essential)</h3>
+            <!-- Wide 2-Column Need Classification + 50/30/20 Health Breakdown -->
+            <div class="card eda-section-card eda-accent-emerald eda-wide-feature-card">
+              <div class="card-header eda-card-header">
+                <div>
+                  <h3 class="card-title">Need Classification (Essential vs. Non-Essential)</h3>
+                  <p class="eda-card-sub">50/30/20 budget allocation benchmark &amp; capital split</p>
+                </div>
+                <span class="badge badge-success">Financial Health</span>
               </div>
-              <div class="card-body">
-                <div class="chart-canvas-container">
-                  <canvas id="eda-chart-need"></canvas>
+              <div class="card-body eda-need-split">
+                <div class="eda-need-chart-col">
+                  <div class="chart-canvas-container" style="min-height: 250px;">
+                    <canvas id="eda-chart-need"></canvas>
+                  </div>
+                </div>
+                <div id="eda-need-health-panel" class="eda-need-health-col">
+                  <!-- Dynamically populated by edaLab.js -->
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Section 4: Feature Engineering & Academic Insights -->
+          <!-- Section 4 & 5: Feature Engineering & Academic Insights -->
           <div class="dashboard-split" style="margin-bottom: 1.5rem;">
-            <div class="card">
-              <div class="card-header">
+            <div class="card eda-section-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">4. Feature Engineering Methodology</h3>
               </div>
               <div class="card-body">
@@ -798,8 +1089,8 @@
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
+            <div class="card eda-section-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">5. Core Academic Insights</h3>
               </div>
               <div class="card-body">
@@ -810,10 +1101,10 @@
             </div>
           </div>
 
-          <!-- Section 5: Searchable Paginated Dataset Records -->
-          <div class="card">
-            <div class="card-header flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-              <h3 class="card-title">6. Dataset Browser & Record Inspection</h3>
+          <!-- Section 6: Searchable Paginated Dataset Records -->
+          <div class="card eda-section-card">
+            <div class="card-header eda-card-header flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+              <h3 class="card-title">6. Dataset Browser &amp; Record Inspection</h3>
               <div class="flex items-center gap-2" style="flex-wrap: wrap;">
                 <input type="text" id="eda-search" class="form-control" placeholder="Search description, merchant, mode..." style="max-width: 250px;" />
                 <select id="eda-filter-category" class="form-control" style="max-width: 180px;">
@@ -852,40 +1143,224 @@
 
         <!-- 9. PROFILE VIEW -->
         <section id="view-profile" class="view-section">
-          <div style="max-width: 650px; margin: 0 auto;">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">User Profile Details</h3>
+          <div class="profile-hub-container">
+            <!-- Top Identity Hero Card -->
+            <div class="profile-hero-card">
+              <div class="profile-cover-banner" aria-hidden="true">
+                <div class="profile-cover-grid"></div>
               </div>
-              <div class="card-body">
-                <div class="form-group">
-                  <label class="form-label">Full Name</label>
-                  <input type="text" id="profile-display-name" class="form-control" readonly />
+              <div class="profile-hero-body">
+                <div class="profile-avatar-wrap">
+                  <div id="profile-hero-avatar" class="profile-hero-avatar">U</div>
+                  <span class="profile-status-dot" title="Session Active"></span>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Registered Email</label>
-                  <input type="email" id="profile-display-email" class="form-control" readonly />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Supabase Auth UID</label>
-                  <input type="text" id="profile-user-id" class="form-control" readonly style="font-family: monospace; font-size: 0.85rem;" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Account Created</label>
-                  <input type="text" id="profile-created-at" class="form-control" readonly />
+                <div class="profile-hero-meta">
+                  <div class="profile-hero-title-row">
+                    <h2 id="profile-hero-name" class="profile-hero-name" data-text-repel data-repel-mode="repel" data-repel-radius="100" data-repel-strength="18" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">User</h2>
+                    <div class="profile-hero-badges">
+                      <span id="profile-account-badge" class="badge badge-success">Active Account</span>
+                      <span class="profile-sec-pill">🛡️ RLS Protected</span>
+                    </div>
+                  </div>
+                  <p id="profile-hero-email" class="profile-hero-email">user@lifedesk.com</p>
                 </div>
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Database & Security Information</h3>
+            <!-- Two-Column Bento Grid -->
+            <div class="profile-bento-grid">
+              <!-- Left Column: Account & Identity Details -->
+              <div class="card profile-bento-card profile-col-main">
+                <div class="card-header profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-header-icon icon-indigo" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div>
+                      <h3 class="card-title">User Profile Details</h3>
+                      <p class="profile-card-sub">Personal identity &amp; authentication metadata</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body profile-fields-body">
+                  <div class="profile-field-row">
+                    <label class="profile-field-label" for="profile-display-name">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      Full Name
+                    </label>
+                    <input type="text" id="profile-display-name" class="form-control profile-readonly-input" placeholder="LifeDesk User" readonly />
+                  </div>
+
+                  <div class="profile-field-row">
+                    <div class="profile-field-label-row">
+                      <label class="profile-field-label" for="profile-display-email">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Registered Email
+                      </label>
+                      <span id="profile-email-badge" class="badge badge-info">Verified</span>
+                    </div>
+                    <input type="email" id="profile-display-email" class="form-control profile-readonly-input" placeholder="name@example.com" readonly />
+                  </div>
+
+                  <div class="profile-field-row">
+                    <label class="profile-field-label" for="profile-user-id">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      Supabase Auth UID
+                    </label>
+                    <div class="profile-uid-wrap">
+                      <input type="text" id="profile-user-id" class="form-control profile-readonly-input profile-uid-input" placeholder="Not assigned" readonly />
+                      <button type="button" id="btn-copy-uid" class="btn btn-sm profile-copy-btn" title="Copy Auth UID">Copy</button>
+                    </div>
+                  </div>
+
+                  <div class="profile-field-row">
+                    <label class="profile-field-label" for="profile-created-at">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                      Account Created
+                    </label>
+                    <input type="text" id="profile-created-at" class="form-control profile-readonly-input" placeholder="—" readonly />
+                  </div>
+                </div>
               </div>
-              <div class="card-body" style="font-size: 0.9rem; line-height: 1.6;">
-                <p><strong>Database:</strong> PostgreSQL (Hosted on Supabase Cloud)</p>
-                <p><strong>Security Model:</strong> Row Level Security (RLS) active on all 7 tables.</p>
-                <p><strong>Data Isolation:</strong> Queries are restricted to <code>auth.uid() = user_id</code> to guarantee zero cross-user access.</p>
-                <p><strong>Normalization:</strong> 3NF (Third Normal Form) with foreign key relationships between Users, Assets, Maintenance, Documents, Bills, and Reminders.</p>
+
+              <!-- Right Column: Database & Security Architecture -->
+              <div class="card profile-bento-card profile-col-side">
+                <div class="card-header profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-header-icon icon-emerald" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                    </div>
+                    <div>
+                      <h3 class="card-title">Database &amp; Security</h3>
+                      <p class="profile-card-sub">System &amp; RLS trust architecture</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body profile-spec-list">
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Database Engine</span>
+                      <span class="profile-status-pill pill-emerald"><span class="spec-dot"></span> Connected</span>
+                    </div>
+                    <p class="profile-spec-desc">PostgreSQL (Hosted on Supabase Cloud)</p>
+                  </div>
+
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Security Model</span>
+                      <span class="badge badge-success">Enforced</span>
+                    </div>
+                    <p class="profile-spec-desc">Row Level Security (RLS) active on all 7 tables.</p>
+                  </div>
+
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Data Isolation</span>
+                      <span class="badge badge-info">Zero Cross-Access</span>
+                    </div>
+                    <p class="profile-spec-desc">Queries are restricted to <code class="profile-code-pill">auth.uid() = user_id</code> to guarantee zero cross-user access.</p>
+                  </div>
+
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Normalization</span>
+                      <span class="badge badge-neutral">3NF</span>
+                    </div>
+                    <p class="profile-spec-desc">Third Normal Form with foreign key relationships across entities:</p>
+                    <div class="profile-entity-pills">
+                      <span class="profile-entity-pill">Users</span>
+                      <span class="profile-entity-pill">Assets</span>
+                      <span class="profile-entity-pill">Maintenance</span>
+                      <span class="profile-entity-pill">Documents</span>
+                      <span class="profile-entity-pill">Bills</span>
+                      <span class="profile-entity-pill">Reminders</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. TEAM & CONTRIBUTIONS VIEW -->
+        <section id="view-team" class="view-section">
+          <div class="profile-hub-container">
+            <div class="team-section team-page-section">
+              <div class="team-section-header">
+                <span class="team-header-badge">Development Team &bull; Project Credits</span>
+                <h2 class="team-section-title" data-text-repel data-repel-mode="attract" data-repel-radius="110" data-repel-strength="20" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">Built By — LifeDesk Project Team</h2>
+                <p class="team-section-subtitle">FSD &bull; EDADV &bull; DBMS Combined Engineering Project</p>
+              </div>
+
+              <div class="team-grid">
+                <!-- Card 1: Sihab Shaikh -->
+                <article class="team-card team-card-delay-1">
+                  <div class="team-card-top">
+                    <div class="team-member-head">
+                      <div class="team-avatar avatar-indigo">SS</div>
+                      <div class="team-member-id">
+                        <h4 class="team-member-name">Sihab Shaikh</h4>
+                        <span class="team-roll-pill">SCFU425037</span>
+                      </div>
+                    </div>
+                    <span class="team-role-badge role-indigo">Frontend &amp; EDADV</span>
+                    <ul class="team-contrib-list">
+                      <li>Architected core application modules and responsive frontend views.</li>
+                      <li>Designed and implemented the <strong>EDADV (Exploratory Data Analysis &amp; Visualization)</strong> lab, interactive analytics charts, and visual data insights.</li>
+                    </ul>
+                  </div>
+                  <div class="team-card-footer">
+                    <span class="team-skill-tag">UI/UX</span>
+                    <span class="team-skill-tag">EDADV</span>
+                    <span class="team-skill-tag">Analytics</span>
+                  </div>
+                </article>
+
+                <!-- Card 2: Sagar Chityal -->
+                <article class="team-card team-card-delay-2">
+                  <div class="team-card-top">
+                    <div class="team-member-head">
+                      <div class="team-avatar avatar-violet">SC</div>
+                      <div class="team-member-id">
+                        <h4 class="team-member-name">Sagar Chityal</h4>
+                        <span class="team-roll-pill">SCFU425049</span>
+                      </div>
+                    </div>
+                    <span class="team-role-badge role-violet">Frontend Contribution</span>
+                    <ul class="team-contrib-list">
+                      <li>Redesigned and elevated the UI/UX across key pages including the <strong>Authentication/Landing Screen</strong>, <strong>Dashboard Overview</strong>, and <strong>User Profile &amp; Settings</strong>.</li>
+                      <li>Implemented modern Bento-grid layouts, interactive KPI metric cards, visual polish, and Vercel frontend deployment configuration.</li>
+                    </ul>
+                  </div>
+                  <div class="team-card-footer">
+                    <span class="team-skill-tag">UI Redesign</span>
+                    <span class="team-skill-tag">Bento Grid</span>
+                    <span class="team-skill-tag">Deployment</span>
+                  </div>
+                </article>
+
+                <!-- Card 3: MD Razi Attar -->
+                <article class="team-card team-card-delay-3">
+                  <div class="team-card-top">
+                    <div class="team-member-head">
+                      <div class="team-avatar avatar-emerald">RA</div>
+                      <div class="team-member-id">
+                        <h4 class="team-member-name">MD Razi Attar</h4>
+                        <span class="team-roll-pill">SCFU425051</span>
+                      </div>
+                    </div>
+                    <span class="team-role-badge role-emerald">Backend, DBMS &amp; Frontend</span>
+                    <ul class="team-contrib-list">
+                      <li>Engineered the <strong>PostgreSQL / Supabase backend database architecture</strong> in 3NF (Third Normal Form) across all 7 relational tables.</li>
+                      <li>Configured <strong>Row Level Security (RLS)</strong> policies (<code>auth.uid() = user_id</code>), authentication data flows, and supporting frontend integrations.</li>
+                    </ul>
+                  </div>
+                  <div class="team-card-footer">
+                    <span class="team-skill-tag">PostgreSQL</span>
+                    <span class="team-skill-tag">Supabase RLS</span>
+                    <span class="team-skill-tag">3NF Schema</span>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
